@@ -1,0 +1,1112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6254e7">
+    <meta name="description" content="TaskFlow - Your personal productivity workspace.">
+    <title>TaskFlow — Productivity Workspace</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <a href="#" class="brand" data-page="dashboard">
+                <span class="brand-icon">✓</span>
+                <span>TaskFlow</span>
+            </a>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="avatar" id="sidebar-avatar">Y</div>
+            <div class="profile-details">
+                <strong id="sidebar-profile-name">Your Name</strong>
+                <span>Personal Workspace</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <p class="nav-heading">WORKSPACE</p>
+
+            <button class="nav-link active" type="button" data-page="dashboard">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-link" type="button" data-page="my-tasks">
+                <span class="nav-icon">☑</span>
+                <span>My Tasks</span>
+            </button>
+
+            <button class="nav-link" type="button" data-page="projects">
+                <span class="nav-icon">▤</span>
+                <span>Projects</span>
+            </button>
+
+            <button class="nav-link" type="button" data-page="calendar">
+                <span class="nav-icon">▦</span>
+                <span>Calendar</span>
+            </button>
+
+            <p class="nav-heading">ANALYTICS</p>
+
+            <button class="nav-link" type="button" data-page="ai-insights">
+                <span class="nav-icon">✧</span>
+                <span>Productivity Insights</span>
+            </button>
+
+            <p class="nav-heading">PREFERENCES</p>
+
+            <button class="nav-link" type="button" data-page="settings">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </button>
+
+            <button class="nav-link" type="button" data-page="help">
+                <span class="nav-icon">?</span>
+                <span>Help & Feedback</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Stay focused. Get things done.</p>
+            <span>TaskFlow © <span id="footer-year"></span></span>
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button id="mobile-menu-btn" class="icon-btn"
+                    type="button" aria-label="Open navigation menu">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <span>/</span>
+                    <strong id="breadcrumb-page">Dashboard</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="search"
+                        id="global-search"
+                        placeholder="Search tasks and projects..."
+                        aria-label="Search tasks and projects"
+                        autocomplete="off"
+                    >
+                    <button id="clear-search" type="button"
+                        class="clear-search" aria-label="Clear search" hidden>
+                        ×
+                    </button>
+                </div>
+
+                <div class="notification-wrapper">
+
+                    <button id="notification-btn" class="icon-btn"
+                        type="button" aria-label="Notifications"
+                        aria-expanded="false">
+                        ♧
+                        <span id="notification-dot" class="notification-dot" hidden></span>
+                    </button>
+
+                    <div id="notification-panel"
+                        class="notification-panel" hidden>
+
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                            <button id="clear-notifications"
+                                type="button" class="text-btn">
+                                Clear all
+                            </button>
+                        </div>
+
+                        <div id="notification-list"></div>
+
+                        <div id="notification-empty" class="empty-state" hidden>
+                            <p>No notifications right now.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button id="topbar-profile" class="topbar-avatar"
+                    type="button" aria-label="Open account settings">
+                    Y
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD PAGE ================= -->
+
+        <section class="page active" id="dashboard-page">
+
+            <div class="page-header">
+                <div>
+                    <p class="eyebrow" id="current-date"></p>
+                    <h1 id="greeting-title">Good morning!</h1>
+                    <p>Here's an overview of your productivity.</p>
+                </div>
+
+                <button id="dashboard-add-task" class="btn btn-primary"
+                    type="button">
+                    <span>＋</span> Add New Task
+                </button>
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon">▤</div>
+                    <div>
+                        <p>Total Tasks</p>
+                        <h2 id="total-tasks">0</h2>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">◷</div>
+                    <div>
+                        <p>Ongoing Tasks</p>
+                        <h2 id="ongoing-tasks">0</h2>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">✓</div>
+                    <div>
+                        <p>Completed Tasks</p>
+                        <h2 id="completed-tasks">0</h2>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">▦</div>
+                    <div>
+                        <p>Total Projects</p>
+                        <h2 id="total-projects">0</h2>
+                    </div>
+                </article>
+
+            </div>
+
+
+            <!-- DASHBOARD CONTENT -->
+
+            <div class="dashboard-grid">
+
+                <section class="content-card productivity-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Overall Productivity</h2>
+                            <p>Your task completion progress</p>
+                        </div>
+                    </div>
+
+                    <div class="productivity-content">
+
+                        <div class="productivity-circle"
+                            id="productivity-circle">
+                            <div class="productivity-circle-inner">
+                                <strong id="completion-percentage">0%</strong>
+                                <span>Completed</span>
+                            </div>
+                        </div>
+
+                        <div class="productivity-legend">
+                            <p>
+                                <span class="legend-dot pending-dot"></span>
+                                Pending
+                                <strong id="productivity-pending">0</strong>
+                            </p>
+
+                            <p>
+                                <span class="legend-dot completed-dot"></span>
+                                Completed
+                                <strong id="productivity-completed">0</strong>
+                            </p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <div class="dashboard-side">
+
+                    <section class="content-card daily-goal-card">
+
+                        <div class="section-heading">
+                            <div>
+                                <h2>Daily Goal</h2>
+                                <p>Track your daily achievements</p>
+                            </div>
+                            <span class="goal-icon" aria-hidden="true">◎</span>
+                        </div>
+
+                        <div class="daily-goal-value">
+                            <strong id="daily-goal-label">0 / 5</strong>
+                            <span>Tasks completed today</span>
+                        </div>
+
+                        <div class="progress-track"
+                            role="progressbar"
+                            aria-label="Daily task completion goal"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0">
+                            <div id="daily-goal-progress"
+                                class="progress-fill"></div>
+                        </div>
+
+                    </section>
+
+
+                    <!-- DASHBOARD CALENDAR -->
+
+                    <section class="content-card dashboard-calendar">
+
+                        <div class="section-heading">
+                            <div>
+                                <h2>Calendar</h2>
+                                <p>View your scheduled tasks</p>
+                            </div>
+
+                            <button type="button" class="text-btn"
+                                data-page="calendar">
+                                Open Calendar →
+                            </button>
+                        </div>
+
+                        <div class="calendar-toolbar">
+
+                            <h3 id="dashboard-month-label"></h3>
+
+                            <div class="calendar-controls">
+                                <button id="dashboard-calendar-previous"
+                                    type="button" class="icon-btn"
+                                    aria-label="Previous month">‹</button>
+
+                                <button id="dashboard-calendar-today"
+                                    type="button" class="btn btn-secondary">
+                                    Today
+                                </button>
+
+                                <button id="dashboard-calendar-next"
+                                    type="button" class="icon-btn"
+                                    aria-label="Next month">›</button>
+                            </div>
+
+                        </div>
+
+                        <div id="dashboard-calendar-grid" class="calendar-grid"></div>
+
+                        <div class="calendar-selected-section">
+
+                            <div class="section-heading">
+                                <div>
+                                    <h3 id="dashboard-selected-date"></h3>
+                                    <p>Scheduled tasks</p>
+                                </div>
+
+                                <button id="dashboard-calendar-add-task"
+                                    type="button" class="btn btn-secondary">
+                                    ＋ Add Task
+                                </button>
+                            </div>
+
+                            <div id="dashboard-calendar-task-list"
+                                class="task-list"></div>
+
+                            <div id="dashboard-calendar-empty"
+                                class="empty-state" hidden>
+                                <p>No tasks scheduled for this date.</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT TASKS -->
+
+            <section class="content-card dashboard-tasks">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Tasks</h2>
+                        <p>Keep track of your latest activities</p>
+                    </div>
+
+                    <button type="button" class="text-btn"
+                        data-page="my-tasks">
+                        View All →
+                    </button>
+                </div>
+
+                <div class="task-filter-buttons">
+
+                    <button type="button" class="filter-btn active"
+                        data-task-filter="all">
+                        All
+                    </button>
+
+                    <button type="button" class="filter-btn"
+                        data-task-filter="pending">
+                        To-Do
+                    </button>
+
+                    <button type="button" class="filter-btn"
+                        data-task-filter="in-progress">
+                        In Progress
+                    </button>
+
+                    <button type="button" class="filter-btn"
+                        data-task-filter="completed">
+                        Completed
+                    </button>
+
+                </div>
+
+                <div id="dashboard-task-list" class="task-list"></div>
+
+                <div id="dashboard-empty" class="empty-state" hidden>
+                    <div class="empty-icon">✓</div>
+                    <h3>No tasks yet</h3>
+                    <p>Create your first task to get started.</p>
+                </div>
+
+            </section>
+
+
+        </section>
+
+
+        <!-- ================= MY TASKS PAGE ================= -->
+
+        <section class="page" id="my-tasks-page">
+
+            <div class="page-header">
+                <div>
+                    <h1>My Tasks</h1>
+                    <p>Organize, prioritize and manage your tasks.</p>
+                </div>
+
+                <button id="my-tasks-add-task"
+                    type="button" class="btn btn-primary">
+                    ＋ Add Task
+                </button>
+            </div>
+
+
+            <section class="content-card">
+
+                <div class="task-toolbar">
+
+                    <div class="task-toolbar-left">
+                        <label for="task-filter">Category</label>
+
+                        <select id="task-filter">
+                            <option value="all">All Categories</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Work">Work</option>
+                            <option value="Study">Study</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="task-toolbar-right">
+                        <label for="task-sort">Sort by</label>
+
+                        <select id="task-sort">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="priority">Priority</option>
+                            <option value="due-date">Due Date</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div class="task-section">
+                    <div class="section-heading">
+                        <h2>To-Do <span id="pending-count">0</span></h2>
+                    </div>
+
+                    <div id="pending-list" class="task-list"></div>
+
+                    <div id="pending-empty" class="empty-state" hidden>
+                        <p>No pending tasks.</p>
+                    </div>
+                </div>
+
+
+                <div class="task-section">
+                    <div class="section-heading">
+                        <h2>In Progress <span id="in-progress-count">0</span></h2>
+                    </div>
+
+                    <div id="in-progress-list" class="task-list"></div>
+
+                    <div id="in-progress-empty" class="empty-state" hidden>
+                        <p>No tasks in progress.</p>
+                    </div>
+                </div>
+
+
+                <div class="task-section">
+                    <div class="section-heading">
+                        <h2>Completed <span id="completed-count">0</span></h2>
+                    </div>
+
+                    <div id="completed-list" class="task-list"></div>
+
+                    <div id="completed-empty" class="empty-state" hidden>
+                        <p>No completed tasks.</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ================= PROJECTS PAGE ================= -->
+
+        <section class="page" id="projects-page">
+
+            <div class="page-header">
+                <div>
+                    <h1>Projects</h1>
+                    <p>Manage your projects and track their progress.</p>
+                </div>
+
+                <button id="add-project-btn"
+                    type="button" class="btn btn-primary">
+                    ＋ Create Project
+                </button>
+            </div>
+
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div>
+                        <p>Total Projects</p>
+                        <h2 id="project-total-count">0</h2>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div>
+                        <p>Active Projects</p>
+                        <h2 id="project-active-count">0</h2>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div>
+                        <p>Completed Tasks</p>
+                        <h2 id="project-completed-count">0</h2>
+                    </div>
+                </article>
+
+            </div>
+
+
+            <section class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Your Projects</h2>
+                        <p>All your projects in one place</p>
+                    </div>
+                </div>
+
+                <div id="projects-grid" class="projects-grid"></div>
+
+                <div id="projects-empty" class="empty-state" hidden>
+                    <div class="empty-icon">▤</div>
+                    <h3>No projects created</h3>
+                    <p>Create a project to organize related tasks.</p>
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ================= CALENDAR PAGE ================= -->
+
+        <section class="page" id="calendar-page">
+
+            <div class="page-header">
+                <div>
+                    <h1>Calendar</h1>
+                    <p>Plan your schedule and manage deadlines.</p>
+                </div>
+
+                <button id="calendar-add-task"
+                    type="button" class="btn btn-primary">
+                    ＋ Add Task
+                </button>
+            </div>
+
+
+            <section class="content-card">
+
+                <div class="calendar-toolbar">
+
+                    <h2 id="calendar-month-label"></h2>
+
+                    <div class="calendar-controls">
+
+                        <button id="calendar-previous"
+                            type="button" class="icon-btn"
+                            aria-label="Previous month">
+                            ‹
+                        </button>
+
+                        <button id="calendar-today"
+                            type="button" class="btn btn-secondary">
+                            Today
+                        </button>
+
+                        <button id="calendar-next"
+                            type="button" class="icon-btn"
+                            aria-label="Next month">
+                            ›
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="calendar-grid" class="calendar-grid"></div>
+
+            </section>
+
+
+            <section class="content-card calendar-day-details">
+
+                <div class="section-heading">
+                    <div>
+                        <h2 id="calendar-selected-date"></h2>
+                        <p>Tasks scheduled for the selected date</p>
+                    </div>
+                </div>
+
+                <div id="calendar-day-task-list" class="task-list"></div>
+
+                <div id="calendar-day-empty"
+                    class="empty-state" hidden>
+                    <p>No tasks scheduled for this date.</p>
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ================= PRODUCTIVITY INSIGHTS PAGE ================= -->
+
+        <section class="page" id="ai-insights-page">
+
+            <div class="page-header">
+                <div>
+                    <h1>Productivity Insights</h1>
+                    <p>Understand your work habits and task performance.</p>
+                </div>
+
+                <button id="generate-insights-btn"
+                    type="button" class="btn btn-primary">
+                    ↻ Refresh Insights
+                </button>
+            </div>
+
+            <section class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Your Productivity Report</h2>
+                        <p>Insights based on your locally stored tasks.</p>
+                    </div>
+                </div>
+
+                <div id="insights-results"></div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ================= SETTINGS PAGE ================= -->
+
+        <section class="page" id="settings-page">
+
+            <div class="page-header">
+                <div>
+                    <h1>Settings</h1>
+                    <p>Manage your profile and application preferences.</p>
+                </div>
+            </div>
+
+
+            <section class="content-card settings-card">
+
+                <div class="settings-tabs">
+
+                    <button type="button"
+                        class="settings-tab active"
+                        data-settings-tab="account">
+                        Account
+                    </button>
+
+                    <button type="button"
+                        class="settings-tab"
+                        data-settings-tab="preferences">
+                        Preferences
+                    </button>
+
+                    <button type="button"
+                        class="settings-tab"
+                        data-settings-tab="appearance">
+                        Appearance
+                    </button>
+
+                    <button type="button"
+                        class="settings-tab"
+                        data-settings-tab="storage">
+                        Storage
+                    </button>
+
+                </div>
+
+
+                <!-- ACCOUNT SETTINGS -->
+
+                <div class="settings-panel active"
+                    data-settings-panel="account">
+
+                    <h2>Profile Information</h2>
+                    <p>Update your personal information.</p>
+
+                    <div class="form-group">
+                        <label for="profile-name">Full Name</label>
+                        <input type="text" id="profile-name"
+                            maxlength="60" placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profile-email">Email Address</label>
+                        <input type="email" id="profile-email"
+                            placeholder="Enter your email">
+                    </div>
+
+                    <button id="save-profile-btn"
+                        type="button" class="btn btn-primary">
+                        Save Profile
+                    </button>
+
+                </div>
+
+
+                <!-- PREFERENCES -->
+
+                <div class="settings-panel"
+                    data-settings-panel="preferences" hidden>
+
+                    <h2>Application Preferences</h2>
+
+                    <div class="form-group">
+                        <label for="language-setting">Language</label>
+
+                        <select id="language-setting">
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date-format">Date Format</label>
+
+                        <select id="date-format">
+                            <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                            <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                            <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="week-start">Week Starts On</label>
+
+                        <select id="week-start">
+                            <option value="0">Sunday</option>
+                            <option value="1">Monday</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="daily-goal">Daily Completion Goal</label>
+
+                        <input type="number" id="daily-goal"
+                            min="1" max="100" value="5">
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="reminder-enabled">
+                        <label for="reminder-enabled">
+                            Enable task reminders
+                        </label>
+                    </div>
+
+                </div>
+
+
+                <!-- APPEARANCE -->
+
+                <div class="settings-panel"
+                    data-settings-panel="appearance" hidden>
+
+                    <h2>Appearance</h2>
+                    <p>Customize the application theme.</p>
+
+                    <div class="form-group">
+                        <label for="theme-setting">Theme</label>
+
+                        <select id="theme-setting">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="system">System Default</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <!-- STORAGE -->
+
+                <div class="settings-panel"
+                    data-settings-panel="storage" hidden>
+
+                    <h2>Local Storage</h2>
+
+                    <p id="settings-sync-status">
+                        Browser storage status will appear here.
+                    </p>
+
+                    <p id="storage-status">
+                        Checking storage...
+                    </p>
+
+                    <button id="sync-status-btn"
+                        type="button" class="btn btn-secondary">
+                        Check Storage Status
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ================= HELP & FEEDBACK PAGE ================= -->
+
+        <section class="page" id="help-page">
+
+            <div class="page-header">
+                <div>
+                    <h1>Help & Feedback</h1>
+                    <p>Share your suggestions and feedback.</p>
+                </div>
+            </div>
+
+
+            <section class="content-card">
+
+                <h2>About TaskFlow</h2>
+
+                <p>
+                    TaskFlow helps you organize tasks, manage projects,
+                    track deadlines and monitor your productivity.
+                </p>
+
+            </section>
+
+
+            <section class="content-card">
+
+                <h2>Send Feedback</h2>
+
+                <p>We appreciate your suggestions and feedback.</p>
+
+                <div class="form-group">
+                    <label for="feedback-message">Your Message</label>
+
+                    <textarea id="feedback-message"
+                        rows="5" maxlength="1000"
+                        placeholder="Write your feedback here..."></textarea>
+                </div>
+
+                <p id="feedback-message-status"
+                    class="form-message" aria-live="polite"></p>
+
+                <button id="submit-feedback-btn"
+                    type="button" class="btn btn-primary">
+                    Submit Feedback
+                </button>
+
+                <p class="helper-text">
+                    Feedback is handled locally in this version.
+                    It is not sent to a server.
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ================= TASK MODAL ================= -->
+
+<div class="modal-overlay" id="task-modal" hidden>
+
+    <div class="modal-content" role="dialog"
+        aria-modal="true" aria-labelledby="task-modal-title">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="task-modal-title">Create New Task</h2>
+                <p>Add details about your task.</p>
+            </div>
+
+            <button id="close-task-modal"
+                type="button" class="icon-btn"
+                aria-label="Close task modal">
+                ×
+            </button>
+        </div>
+
+
+        <form id="task-form">
+
+            <input type="hidden" id="task-id">
+
+            <div class="form-group">
+                <label for="task-input">Task Title *</label>
+
+                <input type="text" id="task-input"
+                    maxlength="120" required
+                    placeholder="What do you need to do?">
+            </div>
+
+            <div class="form-group">
+                <label for="task-description">Description</label>
+
+                <textarea id="task-description"
+                    maxlength="1000" rows="4"
+                    placeholder="Add task details..."></textarea>
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="task-category">Category</label>
+
+                    <select id="task-category" required>
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Study">Study</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="task-priority">Priority</label>
+
+                    <select id="task-priority" required>
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="task-due-date">Due Date</label>
+
+                    <input type="date" id="task-due-date">
+                </div>
+
+                <div class="form-group">
+                    <label for="task-due-time">Due Time</label>
+
+                    <input type="time" id="task-due-time">
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+                <label for="task-project">Project</label>
+
+                <select id="task-project">
+                    <option value="">No Project</option>
+                </select>
+            </div>
+
+
+            <p id="form-message"
+                class="form-message" aria-live="polite"></p>
+
+
+            <div class="modal-actions">
+
+                <button id="cancel-task-btn"
+                    type="button" class="btn btn-secondary">
+                    Cancel
+                </button>
+
+                <button id="save-task-btn"
+                    type="submit" class="btn btn-primary">
+                    Save Task
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= PROJECT MODAL ================= -->
+
+<div class="modal-overlay" id="project-modal" hidden>
+
+    <div class="modal-content" role="dialog"
+        aria-modal="true" aria-labelledby="project-modal-title">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="project-modal-title">Create Project</h2>
+                <p>Organize related tasks together.</p>
+            </div>
+
+            <button id="close-project-modal"
+                type="button" class="icon-btn"
+                aria-label="Close project modal">
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="project-form">
+
+            <input type="hidden" id="project-id">
+
+            <div class="form-group">
+                <label for="project-name">Project Name *</label>
+
+                <input type="text" id="project-name"
+                    maxlength="100" required
+                    placeholder="Enter project name">
+            </div>
+
+            <div class="form-group">
+                <label for="project-description">Description</label>
+
+                <textarea id="project-description"
+                    maxlength="1000" rows="4"
+                    placeholder="Describe your project..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="project-due-date">Target Date</label>
+
+                <input type="date" id="project-due-date">
+            </div>
+
+            <p id="project-form-message"
+                class="form-message" aria-live="polite"></p>
+
+            <div class="modal-actions">
+
+                <button id="cancel-project-btn"
+                    type="button" class="btn btn-secondary">
+                    Cancel
+                </button>
+
+                <button id="save-project-btn"
+                    type="submit" class="btn btn-primary">
+                    Save Project
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST NOTIFICATIONS ================= -->
+
+<div id="toast-container"
+    class="toast-container"
+    aria-live="polite"
+    aria-atomic="false">
+</div>
+
+</body>
+</html>
